@@ -14,4 +14,10 @@ public sealed record SplitBlock : ContentBlock
 
     /// <summary>Gets the side the aside is shown on (<c>aside_position</c>).</summary>
     public ContentBlockAsidePosition AsidePosition { get; init; }
+
+    /// <summary>
+    /// Gets the name of an icon from the site's icon set (<c>icon</c>), shown in an accent tile above the eyebrow. An
+    /// unknown name shows no tile.
+    /// </summary>
+    public string? Icon { get; init; }
 }

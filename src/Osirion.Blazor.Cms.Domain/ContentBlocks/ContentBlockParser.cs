@@ -27,6 +27,37 @@ public static class ContentBlockParser
         ["default"] = ContentBlockVariant.Default,
         ["tinted"] = ContentBlockVariant.Tinted,
         ["dark"] = ContentBlockVariant.Dark,
+        ["accent"] = ContentBlockVariant.Accent,
+    };
+
+    private static readonly IReadOnlyDictionary<string, ContentBlockHeroLayout> HeroLayouts = new Dictionary<string, ContentBlockHeroLayout>(StringComparer.Ordinal)
+    {
+        ["split"] = ContentBlockHeroLayout.Split,
+        ["centered"] = ContentBlockHeroLayout.Centered,
+    };
+
+    private static readonly IReadOnlyDictionary<string, ContentBlockCardsStyle> CardsStyles = new Dictionary<string, ContentBlockCardsStyle>(StringComparer.Ordinal)
+    {
+        ["default"] = ContentBlockCardsStyle.Default,
+        ["pillars"] = ContentBlockCardsStyle.Pillars,
+    };
+
+    private static readonly IReadOnlyDictionary<string, ContentBlockStepsStyle> StepsStyles = new Dictionary<string, ContentBlockStepsStyle>(StringComparer.Ordinal)
+    {
+        ["default"] = ContentBlockStepsStyle.Default,
+        ["cards"] = ContentBlockStepsStyle.Cards,
+    };
+
+    private static readonly IReadOnlyDictionary<string, ContentBlockImageFrame?> ImageFrames = new Dictionary<string, ContentBlockImageFrame?>(StringComparer.Ordinal)
+    {
+        ["window"] = ContentBlockImageFrame.Window,
+        ["offset"] = ContentBlockImageFrame.Offset,
+    };
+
+    private static readonly IReadOnlyDictionary<string, bool> Switches = new Dictionary<string, bool>(StringComparer.Ordinal)
+    {
+        ["true"] = true,
+        ["false"] = false,
     };
 
     private static readonly IReadOnlyDictionary<string, ContentBlockTone> Tones = new Dictionary<string, ContentBlockTone>(StringComparer.Ordinal)
@@ -57,6 +88,8 @@ public static class ContentBlockParser
     };
 
     private static readonly string[] HeroAsideTypes = [ContentBlockTypes.Record, ContentBlockTypes.Image];
+
+    private static readonly string[] HeroPreviewTypes = [ContentBlockTypes.Image, ContentBlockTypes.Component];
 
     private static readonly string[] SplitAsideTypes =
         [ContentBlockTypes.Record, ContentBlockTypes.Checklist, ContentBlockTypes.Image, ContentBlockTypes.Metrics, ContentBlockTypes.Markdown];
@@ -188,9 +221,14 @@ public static class ContentBlockParser
     private static ContentBlock ReadTypeKeys(ContentBlockFields fields, string type) => type switch
     {
         ContentBlockTypes.Hero => ReadHero(fields),
-        ContentBlockTypes.Section => new SectionBlock { Type = type, Markdown = fields.Text("markdown") },
+        ContentBlockTypes.Section => new SectionBlock { Type = type, Markdown = fields.Text("markdown"), Icon = fields.Text("icon") },
         ContentBlockTypes.Split => ReadSplit(fields),
-        ContentBlockTypes.Steps => new StepsBlock { Type = type, Items = ReadItems(fields, ReadStep) },
+        ContentBlockTypes.Steps => new StepsBlock
+        {
+            Type = type,
+            Items = ReadItems(fields, ReadStep),
+            Style = fields.Choice("style", StepsStyles, ContentBlockStepsStyle.Default),
+        },
         ContentBlockTypes.Cards => ReadCards(fields),
         ContentBlockTypes.Checklist => new ChecklistBlock { Type = type, Items = ReadItems(fields, ReadChecklistItem) },
         ContentBlockTypes.Metrics => new MetricsBlock { Type = type, Items = ReadItems(fields, ReadMetric) },
@@ -205,6 +243,18 @@ public static class ContentBlockParser
         ContentBlockTypes.Image => ReadImageBlock(fields),
         ContentBlockTypes.Markdown => new MarkdownBlock { Type = type, Markdown = fields.RequiredText("markdown") ?? string.Empty },
         ContentBlockTypes.Component => ReadComponent(fields),
+        ContentBlockTypes.Chips => new ChipsBlock
+        {
+            Type = type,
+            Items = fields.RequiredTextList("items"),
+            Marquee = fields.Choice("marquee", Switches, false),
+        },
+        ContentBlockTypes.Checks => new ChecksBlock
+        {
+            Type = type,
+            Columns = fields.Choice("columns", Columns, ChecksBlock.DefaultColumns),
+            Items = fields.RequiredTextList("items"),
+        },
         _ => ReadCustom(fields, type),
     };
 
@@ -216,15 +266,19 @@ public static class ContentBlockParser
         PrimaryAction = ReadAction(fields, "primary_action"),
         SecondaryAction = ReadAction(fields, "secondary_action"),
         Image = ReadImage(fields, "image"),
-        Aside = ReadAside(fields, HeroAsideTypes),
+        Aside = ReadNested(fields, "aside", HeroAsideTypes),
+        Layout = fields.Choice("layout", HeroLayouts, ContentBlockHeroLayout.Split),
+        Preview = ReadNested(fields, "preview", HeroPreviewTypes),
+        Chips = fields.TextList("chips"),
     };
 
     private static SplitBlock ReadSplit(ContentBlockFields fields) => new()
     {
         Type = ContentBlockTypes.Split,
         Markdown = fields.Text("markdown"),
-        Aside = ReadAside(fields, SplitAsideTypes),
+        Aside = ReadNested(fields, "aside", SplitAsideTypes),
         AsidePosition = fields.Choice("aside_position", AsidePositions, ContentBlockAsidePosition.End),
+        Icon = fields.Text("icon"),
     };
 
     private static CardsBlock ReadCards(ContentBlockFields fields) => new()
@@ -232,6 +286,7 @@ public static class ContentBlockParser
         Type = ContentBlockTypes.Cards,
         Columns = fields.Choice("columns", Columns, CardsBlock.DefaultColumns),
         Items = ReadItems(fields, ReadCard),
+        Style = fields.Choice("style", CardsStyles, ContentBlockCardsStyle.Default),
     };
 
     private static RecordBlock ReadRecord(ContentBlockFields fields) => new()
@@ -249,6 +304,7 @@ public static class ContentBlockParser
         Src = fields.ImageSource("src") ?? string.Empty,
         Alt = ReadAlt(fields) ?? string.Empty,
         Caption = fields.Text("caption"),
+        Frame = fields.Choice("frame", ImageFrames, null),
     };
 
     private static ComponentBlock ReadComponent(ContentBlockFields fields) => new()
@@ -302,6 +358,7 @@ public static class ContentBlockParser
             Title = title ?? string.Empty,
             Description = fields.Text("description"),
             Icon = fields.Text("icon"),
+            Badge = fields.Text("badge"),
             Url = fields.Link("url"),
             LinkText = fields.Text("link_text"),
             Items = fields.TextList("items"),
@@ -382,9 +439,10 @@ public static class ContentBlockParser
         return fields.Text("alt") ?? string.Empty;
     }
 
-    private static ContentBlock? ReadAside(ContentBlockFields fields, string[] allowedTypes)
+    // A block nested under key (an aside or a preview), limited to allowedTypes.
+    private static ContentBlock? ReadNested(ContentBlockFields fields, string key, string[] allowedTypes)
     {
-        if (fields.Map("aside") is not { } aside)
+        if (fields.Map(key) is not { } aside)
         {
             return null;
         }

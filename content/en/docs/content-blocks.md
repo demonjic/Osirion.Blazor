@@ -78,12 +78,15 @@ write its own heading (`LandingPage`, or a page of your own).
 | --- | --- | --- |
 | `type` | text, required | The block type, lower case words joined by hyphens |
 | `id` | text | The section's anchor, `[a-z0-9-]+`, unique in the file |
-| `variant` | `default`, `tinted`, `dark` | The band style of a block rendered in a section band (`section`, `split`, `steps`, `cards`, `checklist`, `metrics`, `faq`); the others have no band |
+| `variant` | `default`, `tinted`, `dark`, `accent` | The band style of a block rendered in a section band (`section`, `split`, `steps`, `cards`, `checklist`, `metrics`, `faq`, `chips`, `checks`) and of a `cta`; the others have no band. `accent` is a rounded band in the accent colour with light text and faint circles, meant for a closing `cta` |
 | `eyebrow` | text | A small label above the title of a `hero` or of a block in a section band; shown only with a title |
-| `title` | text | The block heading (`h2`, `h1` for `hero`) |
+| `title` | text | The block heading (`h2`, `h1` for `hero`); `*a phrase*` shows that phrase in a highlight |
 | `description` | inline Markdown | The lead paragraph under the title |
 
-Titles, labels and button texts are plain text: inline Markdown markers in them are removed. Descriptions,
+Titles, labels and button texts are plain text: inline Markdown markers in them are removed. A block `title` is the
+one exception: a phrase written `*like this*` is shown in the accent colour on a soft highlight bar (a `span` with the
+class `osirion-title-highlight`), as in `title: "Your systems stay. *Hexavera connects them.*"`. The heading still reads
+as the plain sentence, and any other Markdown in a title is shown as its text. Descriptions,
 subtitles and captions are inline Markdown (emphasis, links, code) where the component accepts markup. `markdown` values
 and FAQ answers are block Markdown, rendered with the extensions page bodies use. Every piece of HTML goes through the
 site's `IHtmlContentSanitizer`, the sanitizer of page bodies, so a `<script>` in content never reaches the page.
@@ -100,17 +103,19 @@ Without it, links stay as written.
 
 | `type` | Keys besides the common ones | Rendered by |
 | --- | --- | --- |
-| `hero` | `subtitle`, `highlights`, `primary_action`, `secondary_action`, `image: { src, alt }`, `aside` (an `image` or a `record` block) | `HeroSection`: an `image` aside is its side image, a `record` aside its `Aside` beside the copy |
-| `section` | `markdown` | `OsirionBaseSection` |
-| `split` | `markdown`, `aside` (a `record`, `checklist`, `image`, `metrics` or `markdown` block), `aside_position: end` or `start` | `OsirionSplitSection`, the aside rendered by its own renderer |
-| `steps` | `items: [{ title, description }]` | `OsirionSteps` |
-| `cards` | `columns: 2, 3 or 4` (3 by default), `items: [{ title, description, icon, url, link_text, items }]` | `OsirionFeatureCard`s in an `OsirionCardGrid`; `items` are listed on the card |
+| `hero` | `subtitle`, `highlights`, `primary_action`, `secondary_action`, `image: { src, alt }`, `aside` (an `image` or a `record` block), `layout` (`split` or `centered`), `preview` (an `image` or a `component` block), `chips: [text]` | `HeroSection`: an `image` aside is its side image, in the offset frame unless its `frame` says `window`; a `record` aside its `Aside` beside the copy. `layout: centered` centres the copy and shows the eyebrow as a pill with a dot; `preview` renders full width under the copy in a window frame; `chips` are check-marked chips under the buttons |
+| `section` | `markdown`, `icon` | `OsirionBaseSection`; `icon` is an accent tile above the eyebrow |
+| `split` | `markdown`, `aside` (a `record`, `checklist`, `image`, `metrics` or `markdown` block), `aside_position: end` or `start`, `icon` | `OsirionSplitSection`: the heading (icon tile, eyebrow, title, description) and the copy in one column, the aside, rendered by its own renderer, in the other |
+| `steps` | `items: [{ title, description }]`, `style` (`default` or `cards`) | `OsirionSteps`; `style: cards` shows numbered cards with a large faded number |
+| `cards` | `columns: 2, 3 or 4` (3 by default), `style` (`default` or `pillars`), `items: [{ title, description, icon, badge, url, link_text, items }]` | `OsirionFeatureCard`s in an `OsirionCardGrid`; `items` are listed on the card and `badge` is a pill above its title. `style: pillars` renders compact centred items (icon, title, one line) without a card frame, as many in a row as fit, so five or six sit in one row on a wide screen without `columns` |
 | `checklist` | `items: [{ text, description }]` | `OsirionChecklist` |
 | `metrics` | `items: [{ value, label, description }]` | `OsirionMetricGrid` |
 | `faq` | `items: [{ question, answer }]`, `answer` in block Markdown | `OsirionFaq` |
 | `cta` | `primary_action`, `secondary_action` | `OsirionCallToActionSection` |
 | `record` | `status`, `tone` (`neutral`, `success`, `warning`, `danger`, `info`), `rows: [{ label, value }]`, `caption` | `OsirionRecordCard`: `caption` is its footnote; `neutral` and `info` show as neutral, `success` as positive, `warning` as warning, `danger` as negative |
-| `image` | `src`, `alt` (required; `alt: ""` for a decorative image), `caption` | a `figure` |
+| `image` | `src`, `alt` (required; `alt: ""` for a decorative image), `caption`, `frame` (`window` or `offset`) | a `figure`; `frame: window` draws a product window with a bar and a shadow, `frame: offset` a rounded frame with an accent block behind it |
+| `chips` | `items: [text]`, `marquee: true` or `false` | rounded chips; `marquee: true` scrolls them slowly in one row, and a reader who prefers reduced motion sees them wrapped and still |
+| `checks` | `items: [text]`, `columns: 2, 3 or 4` (3 by default) | a grid of check-marked items, such as the industries a product is built for |
 | `markdown` | `markdown` | the sanitized Markdown in a plain section |
 | `component` | `name`, `parameters: { key: value }` | the site's component registered under `name` |
 
@@ -181,8 +186,8 @@ without that parameter are an error.
 ## Derived locales
 
 A [derived locale](/docs/localization) transliterates the text of an item's blocks with the rest of the item: titles,
-descriptions, eyebrows, subtitles, highlights, item texts, labels, values, captions, statuses, questions, answers,
-button and link texts, `alt` and `markdown`. `type`, `id`, `variant`, `tone`, `columns`, `icon`, `name`, every `url` and
-`src`, a component's `parameters` and the keys of a custom block stay as written. Inside a value only the prose changes, as in
+descriptions, eyebrows, subtitles, highlights, chips, badges, item texts, labels, values, captions, statuses,
+questions, answers, button and link texts, `alt` and `markdown`. `type`, `id`, `variant`, `tone`, `columns`, `layout`,
+`style`, `frame`, `marquee`, `icon`, `name`, every `url` and `src`, a component's `parameters` and the keys of a custom block stay as written. Inside a value only the prose changes, as in
 the item's HTML: code spans, code blocks, raw HTML, bare addresses and link destinations stay as written. Links are localized when the page
 renders, so they are not moved when the item is derived.

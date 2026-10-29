@@ -11,6 +11,9 @@ public sealed record CardsBlock : ContentBlock
 
     /// <summary>Gets the cards, in order (<c>items</c>); never empty on a parsed block.</summary>
     public IReadOnlyList<CardsBlockItem> Items { get; init; } = [];
+
+    /// <summary>Gets how the items are shown (<c>style</c>); framed cards by default.</summary>
+    public ContentBlockCardsStyle Style { get; init; }
 }
 
 /// <summary>One card of a <see cref="CardsBlock"/>.</summary>
@@ -30,6 +33,9 @@ public sealed record CardsBlockItem
 
     /// <summary>Gets the text of the card's link (<c>link_text</c>).</summary>
     public string? LinkText { get; init; }
+
+    /// <summary>Gets the short pill label shown above the title (<c>badge</c>), for example <c>CFO</c>.</summary>
+    public string? Badge { get; init; }
 
     /// <summary>Gets the short points listed on the card (<c>items</c>).</summary>
     public IReadOnlyList<string> Items { get; init; } = [];

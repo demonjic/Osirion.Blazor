@@ -11,4 +11,10 @@ public sealed record ImageBlock : ContentBlock
 
     /// <summary>Gets the caption (<c>caption</c>), inline Markdown.</summary>
     public string? Caption { get; init; }
+
+    /// <summary>
+    /// Gets the frame drawn around the image (<c>frame</c>), or <see langword="null"/> when none is set: the image is
+    /// shown as it is, except as a split hero's aside, which takes <see cref="ContentBlockImageFrame.Offset"/>.
+    /// </summary>
+    public ContentBlockImageFrame? Frame { get; init; }
 }

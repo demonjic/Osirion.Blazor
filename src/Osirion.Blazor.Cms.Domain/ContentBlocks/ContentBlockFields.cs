@@ -123,6 +123,19 @@ internal sealed class ContentBlockFields
         return texts;
     }
 
+    /// <summary>Reads a list of text values that must have at least one item.</summary>
+    public IReadOnlyList<string> RequiredTextList(string key)
+    {
+        if (Has(key) && _values[key] is not (null or IList { Count: 0 }))
+        {
+            return TextList(key);
+        }
+
+        TextList(key);
+        Error(key, "needs at least one item");
+        return [];
+    }
+
     /// <summary>Reads a nested map, or <see langword="null"/> when the key is missing.</summary>
     public ContentBlockFields? Map(string key)
     {

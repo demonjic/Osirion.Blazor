@@ -6,20 +6,29 @@ using Osirion.Blazor.Components;
 namespace Osirion.Blazor.Cms.Web.ContentBlocks.Renderers;
 
 /// <summary>
-/// Renders a <see cref="SplitBlock"/> as an <see cref="OsirionSplitSection"/> in a section: the Markdown copy on one
-/// side and the aside block, rendered by its own renderer, on the side <c>aside_position</c> names.
+/// Renders a <see cref="SplitBlock"/> as an <see cref="OsirionSplitSection"/> in a section band: the heading (icon tile,
+/// eyebrow, title, description) and the Markdown copy on one side, and the aside block, rendered by its own renderer,
+/// on the side <c>aside_position</c> names. The heading sits in the copy's column, so it reads with the copy and the
+/// aside stands beside both.
 /// </summary>
 internal sealed class SplitBlockRenderer : ContentBlockRenderer<SplitBlock>
 {
     protected override void BuildRenderTree(RenderTreeBuilder builder)
     {
         var split = Model;
-        BlockSection.Render(builder, split, Context, content =>
+        RenderFragment? copy = string.IsNullOrWhiteSpace(split.Markdown) ? null : SectionBlockRenderer.Copy(Context, split.Markdown);
+        RenderFragment? column = string.IsNullOrWhiteSpace(split.Title) ? copy : columnBuilder =>
+        {
+            columnBuilder.AddContent(0, BlockSection.Header(split, Context, Context.Icon(split.Icon)));
+            columnBuilder.AddContent(1, copy);
+        };
+
+        BlockSection.RenderBand(builder, split, Context, content =>
         {
             content.OpenComponent<OsirionSplitSection>(0);
-            if (!string.IsNullOrWhiteSpace(split.Markdown))
+            if (column is not null)
             {
-                content.AddComponentParameter(1, nameof(OsirionSplitSection.Content), SectionBlockRenderer.Copy(Context, split.Markdown));
+                content.AddComponentParameter(1, nameof(OsirionSplitSection.Content), column);
             }
 
             if (split.Aside is { } aside)

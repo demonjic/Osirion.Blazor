@@ -20,6 +20,8 @@ public sealed class ContentBlockOptions
         [ContentBlockTypes.Checklist] = typeof(ChecklistBlockRenderer),
         [ContentBlockTypes.Record] = typeof(RecordBlockRenderer),
         [ContentBlockTypes.Steps] = typeof(StepsBlockRenderer),
+        [ContentBlockTypes.Chips] = typeof(ChipsBlockRenderer),
+        [ContentBlockTypes.Checks] = typeof(ChecksBlockRenderer),
         [ContentBlockTypes.Cards] = typeof(CardsBlockRenderer),
         [ContentBlockTypes.Metrics] = typeof(MetricsBlockRenderer),
         [ContentBlockTypes.Faq] = typeof(FaqBlockRenderer),

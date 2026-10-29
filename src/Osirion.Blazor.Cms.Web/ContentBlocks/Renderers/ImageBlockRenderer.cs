@@ -3,7 +3,11 @@ using Osirion.Blazor.Cms.Domain.ContentBlocks;
 
 namespace Osirion.Blazor.Cms.Web.ContentBlocks.Renderers;
 
-/// <summary>Renders an <see cref="ImageBlock"/> as a figure with the image and its caption.</summary>
+/// <summary>
+/// Renders an <see cref="ImageBlock"/> as a figure with the image and its caption. <c>frame: window</c> adds the class
+/// <c>osirion-content-block-image-window</c> and a decorative bar above the image; <c>frame: offset</c> adds
+/// <c>osirion-content-block-image-offset</c>, the rounded frame with the accent block behind it.
+/// </summary>
 internal sealed class ImageBlockRenderer : ContentBlockRenderer<ImageBlock>
 {
     protected override void BuildRenderTree(RenderTreeBuilder builder)
@@ -17,7 +21,26 @@ internal sealed class ImageBlockRenderer : ContentBlockRenderer<ImageBlock>
 
         builder.OpenElement(1, "figure");
         builder.AddAttribute(2, "id", image.Id);
-        builder.AddAttribute(3, "class", "osirion-content-block osirion-content-block-image");
+        builder.AddAttribute(3, "class", image.Frame switch
+        {
+            ContentBlockImageFrame.Window => "osirion-content-block osirion-content-block-image osirion-content-block-image-window",
+            ContentBlockImageFrame.Offset => "osirion-content-block osirion-content-block-image osirion-content-block-image-offset",
+            _ => "osirion-content-block osirion-content-block-image",
+        });
+        if (image.Frame == ContentBlockImageFrame.Window)
+        {
+            builder.OpenElement(11, "div");
+            builder.AddAttribute(12, "class", "osirion-content-block-image-bar");
+            builder.AddAttribute(13, "aria-hidden", "true");
+            builder.OpenElement(14, "span");
+            builder.CloseElement();
+            builder.OpenElement(15, "span");
+            builder.CloseElement();
+            builder.OpenElement(16, "span");
+            builder.CloseElement();
+            builder.CloseElement();
+        }
+
         builder.OpenElement(4, "img");
         builder.AddAttribute(5, "src", image.Src);
         builder.AddAttribute(6, "alt", Context.PlainText(image.Alt));

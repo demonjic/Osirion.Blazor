@@ -6,9 +6,12 @@ using Osirion.Blazor.Components;
 namespace Osirion.Blazor.Cms.Web.ContentBlocks.Renderers;
 
 /// <summary>
-/// Renders a <see cref="HeroBlock"/> as a <see cref="HeroSection"/>: the title is the page's <c>h1</c>, the subtitle
-/// and description are inline Markdown, the eyebrow and highlights are plain text. An <c>image</c> aside takes the place
-/// of <c>image</c>; any other aside (a <c>record</c>) renders in <see cref="HeroSection.Aside"/>, beside the copy.
+/// Renders a <see cref="HeroBlock"/> as a <see cref="HeroSection"/>: the title is the page's <c>h1</c>, with its
+/// highlighted phrase, the subtitle and description are inline Markdown, the eyebrow, highlights and chips are plain
+/// text. An <c>image</c> aside takes the place of <c>image</c>, in the offset frame unless its <c>frame</c> says
+/// otherwise; any other aside (a <c>record</c>) renders in <see cref="HeroSection.Aside"/>, beside the copy.
+/// <c>layout: centered</c> centres the copy and shows the eyebrow as a pill; a <c>preview</c> renders full width under
+/// the copy, in a window frame.
 /// </summary>
 /// <remarks>
 /// <see cref="HeroSection"/> has no band style, so a hero's <c>variant</c> is read and not used.
@@ -27,6 +30,27 @@ internal sealed class HeroBlockRenderer : ContentBlockRenderer<HeroBlock>
         }
 
         builder.AddComponentParameter(2, nameof(HeroSection.Title), Context.PlainText(hero.Title));
+        if (!string.IsNullOrWhiteSpace(hero.Title))
+        {
+            builder.AddComponentParameter(14, nameof(HeroSection.TitleContent), Heading(hero.Title));
+        }
+
+        if (hero.Layout == ContentBlockHeroLayout.Centered)
+        {
+            builder.AddComponentParameter(15, nameof(HeroSection.Alignment), Alignment.Center);
+            builder.AddComponentParameter(16, nameof(HeroSection.EyebrowPill), true);
+        }
+
+        if (hero.Chips.Count > 0)
+        {
+            builder.AddComponentParameter(17, nameof(HeroSection.Chips), hero.Chips.Select(Context.PlainText).ToList());
+        }
+
+        if (hero.Preview is { } preview)
+        {
+            builder.AddComponentParameter(18, nameof(HeroSection.Preview), Context.RenderAside(preview));
+        }
+
         if (!string.IsNullOrWhiteSpace(hero.Eyebrow))
         {
             builder.AddComponentParameter(3, nameof(HeroSection.Eyebrow), Context.PlainText(hero.Eyebrow));
@@ -65,6 +89,11 @@ internal sealed class HeroBlockRenderer : ContentBlockRenderer<HeroBlock>
             builder.AddComponentParameter(12, nameof(HeroSection.ImageAlt), image.Alt);
         }
 
+        if (hero.Aside is ImageBlock framed && image is not null)
+        {
+            AddImageFrame(builder, framed.Frame ?? ContentBlockImageFrame.Offset);
+        }
+
         if (hero.Aside is { } aside and not ImageBlock)
         {
             builder.AddComponentParameter(13, nameof(HeroSection.Aside), Context.RenderAside(aside));
@@ -72,6 +101,26 @@ internal sealed class HeroBlockRenderer : ContentBlockRenderer<HeroBlock>
 
         builder.CloseComponent();
     }
+
+    private static void AddImageFrame(RenderTreeBuilder builder, ContentBlockImageFrame frame)
+    {
+        if (frame == ContentBlockImageFrame.Window)
+        {
+            builder.AddComponentParameter(19, nameof(HeroSection.FrameImage), true);
+        }
+        else
+        {
+            builder.AddComponentParameter(20, nameof(HeroSection.OffsetImage), true);
+        }
+    }
+
+    private RenderFragment Heading(string title) => builder =>
+    {
+        builder.OpenElement(0, "h1");
+        builder.AddAttribute(1, "class", "osirion-hero-title");
+        builder.AddContent(2, Context.Title(title));
+        builder.CloseElement();
+    };
 
     private RenderFragment Paragraph(string cssClass, string text) => builder =>
     {

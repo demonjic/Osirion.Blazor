@@ -11,7 +11,7 @@ internal sealed class SectionBlockRenderer : ContentBlockRenderer<SectionBlock>
     protected override void BuildRenderTree(RenderTreeBuilder builder)
     {
         var section = Model;
-        BlockSection.Render(builder, section, Context, string.IsNullOrWhiteSpace(section.Markdown) ? null : Copy(Context, section.Markdown));
+        BlockSection.Render(builder, section, Context, string.IsNullOrWhiteSpace(section.Markdown) ? null : Copy(Context, section.Markdown), Context.Icon(section.Icon));
     }
 
     /// <summary>

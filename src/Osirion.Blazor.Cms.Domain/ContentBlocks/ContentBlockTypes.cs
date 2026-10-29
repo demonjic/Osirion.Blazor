@@ -39,6 +39,12 @@ public static class ContentBlockTypes
     /// <summary><see cref="MarkdownBlock"/>.</summary>
     public const string Markdown = "markdown";
 
+    /// <summary><see cref="ChipsBlock"/>.</summary>
+    public const string Chips = "chips";
+
+    /// <summary><see cref="ChecksBlock"/>.</summary>
+    public const string Checks = "checks";
+
     /// <summary><see cref="ComponentBlock"/>.</summary>
     public const string Component = "component";
 }

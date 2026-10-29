@@ -47,6 +47,8 @@ public static class ContentBlockText
                 SecondaryAction = Action(hero.SecondaryAction, map),
                 Image = hero.Image is { } image ? image with { Alt = map(image.Alt) } : null,
                 Aside = hero.Aside is { } aside ? MapBlock(aside, map) : null,
+                Preview = hero.Preview is { } preview ? MapBlock(preview, map) : null,
+                Chips = hero.Chips.Select(map).ToList(),
             },
             SectionBlock section => section with { Markdown = Optional(section.Markdown, map) },
             SplitBlock split => split with
@@ -65,6 +67,7 @@ public static class ContentBlockText
                     Title = map(item.Title),
                     Description = Optional(item.Description, map),
                     LinkText = Optional(item.LinkText, map),
+                    Badge = Optional(item.Badge, map),
                     Items = item.Items.Select(map).ToList(),
                 }).ToList(),
             },
@@ -94,6 +97,8 @@ public static class ContentBlockText
                 Caption = Optional(record.Caption, map),
             },
             ImageBlock image => image with { Alt = map(image.Alt), Caption = Optional(image.Caption, map) },
+            ChipsBlock chips => chips with { Items = chips.Items.Select(map).ToList() },
+            ChecksBlock checks => checks with { Items = checks.Items.Select(map).ToList() },
             MarkdownBlock markdown => markdown with { Markdown = map(markdown.Markdown) },
             _ => mapped,
         };

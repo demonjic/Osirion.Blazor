@@ -13,6 +13,8 @@ public sealed class ContentBlockContext
 {
     private const string ProblemClass = "osirion-content-block-problem";
 
+    private const string TitleHighlightClass = "osirion-title-highlight";
+
     private readonly ContentBlockRegistry _registry;
     private readonly ContentBlockMarkdown _markdown;
     private readonly Func<string, string> _localizeSitePath;
@@ -41,6 +43,33 @@ public sealed class ContentBlockContext
     /// <summary>Returns inline Markdown as plain text, for a component parameter that takes a string.</summary>
     /// <param name="text">The value as written; may be <see langword="null"/>.</param>
     public string PlainText(string? text) => ContentBlockMarkdown.ToPlainText(text);
+
+    /// <summary>
+    /// Returns a block title as phrasing content for a heading: the text, with each phrase marked <c>*like this*</c> in a
+    /// <c>span</c> with the class <c>osirion-title-highlight</c>, the accent colour on a soft bar. The heading's
+    /// accessible text stays the plain sentence; any other Markdown in the title is shown as text.
+    /// </summary>
+    /// <param name="title">The title as written; may be <see langword="null"/>.</param>
+    public RenderFragment Title(string? title)
+    {
+        var runs = ContentBlockMarkdown.ToTitleRuns(title);
+        return builder =>
+        {
+            foreach (var run in runs)
+            {
+                if (!run.Highlighted)
+                {
+                    builder.AddContent(0, run.Text);
+                    continue;
+                }
+
+                builder.OpenElement(1, "span");
+                builder.AddAttribute(2, "class", TitleHighlightClass);
+                builder.AddContent(3, run.Text);
+                builder.CloseElement();
+            }
+        };
+    }
 
     /// <summary>Returns inline Markdown as sanitized phrasing markup, with site-relative links localized.</summary>
     /// <param name="text">The value as written; may be <see langword="null"/>.</param>

@@ -5,6 +5,9 @@ public sealed record StepsBlock : ContentBlock
 {
     /// <summary>Gets the steps, in order (<c>items</c>); never empty on a parsed block.</summary>
     public IReadOnlyList<StepsBlockItem> Items { get; init; } = [];
+
+    /// <summary>Gets how the steps are shown (<c>style</c>); a numbered list by default.</summary>
+    public ContentBlockStepsStyle Style { get; init; }
 }
 
 /// <summary>One step of a <see cref="StepsBlock"/>.</summary>

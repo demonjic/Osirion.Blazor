@@ -23,4 +23,16 @@ public sealed record HeroBlock : ContentBlock
     /// or an <see cref="ImageBlock"/>.
     /// </summary>
     public ContentBlock? Aside { get; init; }
+
+    /// <summary>Gets how the copy is laid out (<c>layout</c>); <see cref="ContentBlockHeroLayout.Split"/> by default.</summary>
+    public ContentBlockHeroLayout Layout { get; init; }
+
+    /// <summary>
+    /// Gets the block shown full width under the copy, in a framed window (<c>preview</c>): an <see cref="ImageBlock"/>
+    /// or a <see cref="ComponentBlock"/>.
+    /// </summary>
+    public ContentBlock? Preview { get; init; }
+
+    /// <summary>Gets the short benefits shown as check-marked chips under the buttons (<c>chips</c>).</summary>
+    public IReadOnlyList<string> Chips { get; init; } = [];
 }

@@ -43,6 +43,58 @@ internal sealed class ContentBlockMarkdown
     public static string ToPlainText(string? text) =>
         string.IsNullOrWhiteSpace(text) ? string.Empty : Markdown.ToPlainText(text, InlinePipeline).Trim();
 
+    /// <summary>
+    /// Splits a title into plain text runs and the phrases marked <c>*like this*</c>, which a title shows in a highlight.
+    /// Any other Markdown in the title is shown as its text, as <see cref="ToPlainText"/> shows it, and a title without a
+    /// highlight is one run of exactly that text.
+    /// </summary>
+    public static IReadOnlyList<TitleRun> ToTitleRuns(string? title)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            return [];
+        }
+
+        var inlines = Markdown.Parse(title, InlinePipeline).Descendants<ParagraphBlock>().FirstOrDefault()?.Inline;
+        if (inlines is null || !inlines.Any(IsHighlight))
+        {
+            return [new TitleRun(ToPlainText(title), Highlighted: false)];
+        }
+
+        var runs = new List<TitleRun>();
+        foreach (var inline in inlines)
+        {
+            var text = InlineText(inline);
+            var highlighted = IsHighlight(inline);
+            if (runs.Count > 0 && !highlighted && !runs[^1].Highlighted)
+            {
+                runs[^1] = runs[^1] with { Text = runs[^1].Text + text };
+            }
+            else
+            {
+                runs.Add(new TitleRun(text, highlighted));
+            }
+        }
+
+        runs[0] = runs[0] with { Text = runs[0].Text.TrimStart() };
+        runs[^1] = runs[^1] with { Text = runs[^1].Text.TrimEnd() };
+        return runs.Where(run => run.Text.Length > 0).ToList();
+    }
+
+    // A single-asterisk emphasis is the highlight; underscores and double asterisks stay ordinary text.
+    private static bool IsHighlight(Inline inline) => inline is EmphasisInline { DelimiterChar: '*', DelimiterCount: 1 };
+
+    private static string InlineText(Inline inline) => inline switch
+    {
+        LiteralInline literal => literal.Content.ToString(),
+        CodeInline code => code.Content,
+        HtmlEntityInline entity => entity.Transcoded.ToString(),
+        AutolinkInline autolink => autolink.Url,
+        LineBreakInline => " ",
+        ContainerInline container => string.Concat(container.Select(InlineText)),
+        _ => string.Empty,
+    };
+
     /// <summary>Returns the text of block Markdown without its markup, for structured data.</summary>
     public static string ToPlainBlockText(string? markdown) =>
         string.IsNullOrWhiteSpace(markdown) ? string.Empty : Markdown.ToPlainText(markdown, BlockPipeline).Trim();
@@ -73,3 +125,8 @@ internal sealed class ContentBlockMarkdown
         return builder.Build();
     }
 }
+
+/// <summary>A run of a title's text, shown in a highlight or not.</summary>
+/// <param name="Text">The plain text of the run.</param>
+/// <param name="Highlighted">Whether the run was marked <c>*like this*</c>.</param>
+internal sealed record TitleRun(string Text, bool Highlighted);
