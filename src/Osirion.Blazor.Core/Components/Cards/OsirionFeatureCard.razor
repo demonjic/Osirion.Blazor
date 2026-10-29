@@ -68,6 +68,10 @@
             {
                 <div class="osirion-feature-card-icon" aria-hidden="true">@Icon</div>
             }
+            @if (!string.IsNullOrWhiteSpace(Badge))
+            {
+                <span class="osirion-feature-card-badge">@Badge</span>
+            }
             @RenderTitle()
             @RenderDescription()
             @if (HasItems())

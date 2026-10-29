@@ -48,6 +48,76 @@
     margin-top: var(--osirion-spacing-6, 1.5rem);
 }
 
+/* Bands (Variant). Tinted and dark change the panel's background; the dark band carries the dark theme, so the tokens
+   above already hold light text there. */
+.osirion-call-to-action-tinted {
+    background: var(--osirion-section-tinted-background, var(--osirion-background-secondary, #f9fafb));
+}
+
+.osirion-call-to-action-dark {
+    background: var(--osirion-section-dark-background, var(--osirion-background-primary, #111827));
+}
+
+/* The accent band: the accent colour, light text, two faint circles and white pill buttons. */
+.osirion-call-to-action-accent {
+    position: relative;
+    overflow: hidden;
+    padding: var(--osirion-band-accent-padding, var(--osirion-spacing-16, 4rem)) var(--osirion-spacing-6, 1.5rem);
+    border: 0;
+    border-radius: var(--osirion-band-accent-radius, var(--osirion-radius-2xl, 1.5rem));
+    background: var(--osirion-band-accent-background, var(--osirion-action-primary, #2563eb));
+    box-shadow: var(--osirion-band-accent-shadow, none);
+    color: var(--osirion-band-accent-text, #ffffff);
+}
+
+    .osirion-call-to-action-accent::before,
+    .osirion-call-to-action-accent::after {
+        content: "";
+        position: absolute;
+        border: 1.5px solid var(--osirion-band-accent-decoration, rgba(255, 255, 255, 0.18));
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .osirion-call-to-action-accent::before {
+        width: 34rem;
+        height: 34rem;
+        top: -16rem;
+        left: -12rem;
+    }
+
+    .osirion-call-to-action-accent::after {
+        width: 26rem;
+        height: 26rem;
+        right: -10rem;
+        bottom: -14rem;
+    }
+
+    .osirion-call-to-action-accent > * {
+        position: relative;
+    }
+
+    .osirion-call-to-action-accent .osirion-call-to-action-title,
+    .osirion-call-to-action-accent .osirion-call-to-action-description {
+        color: inherit;
+    }
+
+    .osirion-call-to-action-accent .osirion-call-to-action-description {
+        opacity: 0.88;
+    }
+
+    .osirion-call-to-action-accent .osirion-call-to-action-button-primary {
+        border-color: var(--osirion-band-accent-button-background, #ffffff);
+        background: var(--osirion-band-accent-button-background, #ffffff);
+        color: var(--osirion-band-accent-button-color, #111827);
+    }
+
+    .osirion-call-to-action-accent .osirion-call-to-action-button-secondary {
+        border-color: var(--osirion-band-accent-decoration-strong, rgba(255, 255, 255, 0.6));
+        background: transparent;
+        color: var(--osirion-band-accent-text, #ffffff);
+    }
+
 @media (max-width: 640px) {
     .osirion-call-to-action-section {
         padding: var(--osirion-spacing-8, 2rem) var(--osirion-spacing-4, 1rem);

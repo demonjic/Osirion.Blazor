@@ -19,7 +19,8 @@
             <div class="osirion-hero-content">
                 @if (!string.IsNullOrWhiteSpace(Eyebrow))
                 {
-                    <p class="osirion-hero-eyebrow">@Eyebrow</p>
+                    @* One line, so the paragraph holds only the eyebrow's text when it is not a pill. *@
+                    <p class="@GetEyebrowClass()">@if (EyebrowPill){<span class="osirion-hero-eyebrow-dot" aria-hidden="true"></span>}@Eyebrow</p>
                 }
 
                 @if (TitleContent is not null)
@@ -80,6 +81,16 @@
                     </div>
                 }
 
+                @if (_chips.Count > 0)
+                {
+                    <ul class="osirion-hero-chips">
+                        @foreach (var chip in _chips)
+                        {
+                            <li class="osirion-hero-chip">@chip</li>
+                        }
+                    </ul>
+                }
+
                 @if (ChildContent is not null)
                 {
                     <div class="osirion-hero-additional">
@@ -112,5 +123,14 @@
                 </div>
             }
         </div>
+
+        @if (Preview is not null)
+        {
+            <div class="osirion-hero-preview">
+                @* The browser-like bar is decoration: three dots, hidden from assistive technology. *@
+                <div class="osirion-hero-image-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                @Preview
+            </div>
+        }
     </div>
 </section>

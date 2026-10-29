@@ -73,6 +73,20 @@ public abstract partial class OsirionComponentBase : ComponentBase
     /// </summary>
     private protected string ThemeAttributeName => Framework == CssFramework.Bootstrap ? "data-bs-theme" : "data-theme";
 
+    /// <summary>
+    /// The value of a theme attribute for a band that carries the dark theme (a <see cref="SectionVariant.Dark"/> or
+    /// <see cref="SectionVariant.Accent"/> band): <c>dark</c> for the attribute the configured CSS framework reads, and
+    /// <see langword="null"/> (no attribute) otherwise. An explicit <see cref="Theme"/> is written by the base class
+    /// instead, so it wins over the band.
+    /// </summary>
+    /// <param name="variant">The band.</param>
+    /// <param name="attributeName">The attribute being written, <c>data-theme</c> or <c>data-bs-theme</c>.</param>
+    private protected string? GetBandTheme(SectionVariant variant, string attributeName)
+    {
+        var isDarkBand = variant is SectionVariant.Dark or SectionVariant.Accent && Theme == ThemeMode.System;
+        return isDarkBand && attributeName == ThemeAttributeName ? "dark" : null;
+    }
+
     /// <inheritdoc />
     /// <remarks>
     /// Applies the theme attribute on every parameter update, so a changed <see cref="Theme"/> reaches the markup and

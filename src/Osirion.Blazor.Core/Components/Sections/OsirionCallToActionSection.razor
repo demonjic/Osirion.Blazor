@@ -4,28 +4,28 @@
 @if (HasContent)
 {
     @* Named by its heading, the section is a region landmark that screen readers list by that name. *@
-    <section class="@GetSectionClass()" style="@Style" aria-labelledby="@(HasTitle ? _headingId : null)" @attributes="Attributes">
+    <section class="@GetSectionClass()" style="@Style" aria-labelledby="@(HasTitle ? _headingId : null)" data-theme="@GetBandTheme(Variant, "data-theme")" data-bs-theme="@GetBandTheme(Variant, "data-bs-theme")" @attributes="Attributes">
         @if (HasTitle)
         {
             @switch (TitleLevel)
             {
                 case 1:
-                    <h1 id="@_headingId" class="osirion-call-to-action-title">@Title</h1>
+                    <h1 id="@_headingId" class="osirion-call-to-action-title">@HeadingText</h1>
                     break;
                 case 3:
-                    <h3 id="@_headingId" class="osirion-call-to-action-title">@Title</h3>
+                    <h3 id="@_headingId" class="osirion-call-to-action-title">@HeadingText</h3>
                     break;
                 case 4:
-                    <h4 id="@_headingId" class="osirion-call-to-action-title">@Title</h4>
+                    <h4 id="@_headingId" class="osirion-call-to-action-title">@HeadingText</h4>
                     break;
                 case 5:
-                    <h5 id="@_headingId" class="osirion-call-to-action-title">@Title</h5>
+                    <h5 id="@_headingId" class="osirion-call-to-action-title">@HeadingText</h5>
                     break;
                 case 6:
-                    <h6 id="@_headingId" class="osirion-call-to-action-title">@Title</h6>
+                    <h6 id="@_headingId" class="osirion-call-to-action-title">@HeadingText</h6>
                     break;
                 default:
-                    <h2 id="@_headingId" class="osirion-call-to-action-title">@Title</h2>
+                    <h2 id="@_headingId" class="osirion-call-to-action-title">@HeadingText</h2>
                     break;
             }
         }

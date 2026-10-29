@@ -7,6 +7,14 @@ CSS framework.
 
 Key parameters
 - `Title`: the heading; it names the section through `aria-labelledby` with a generated id
+- `TitleContent`: the heading's text as markup, such as a phrase in a highlight, written inside the heading element in
+  place of `Title` (from 4.5)
+- `Variant`: the band, `SectionVariant.Default` (the panel), `Tinted`, `Dark` or `Accent`, a rounded band in the accent
+  colour with light text, two faint circles and white pill buttons (class `osirion-call-to-action-accent`). The dark
+  and accent bands write the dark theme attribute. Brand it with `--osirion-band-accent-background`,
+  `--osirion-band-accent-text`, `--osirion-band-accent-radius`, `--osirion-band-accent-shadow`,
+  `--osirion-band-accent-padding`, `--osirion-band-accent-decoration` and `--osirion-band-accent-button-background`
+  and `-color`. Without it the markup is unchanged (from 4.5)
 - `HeadingLevel`: `1` to `6`, default `2`; a value outside the range moves to the nearest level
 - `Description`: the paragraph under the heading
 - `ChildContent`: after the description and before the buttons

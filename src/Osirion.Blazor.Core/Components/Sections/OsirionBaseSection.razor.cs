@@ -43,8 +43,16 @@ public partial class OsirionBaseSection
     public string? Eyebrow { get; set; }
 
     /// <summary>
+    /// An icon shown in a tile above the eyebrow, in a <c>span</c> with the class <c>osirion-section-icon</c> that is
+    /// hidden from assistive technology. Shown only together with a title.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? Icon { get; set; }
+
+    /// <summary>
     /// The band behind the section: <c>Default</c> (the page's background), <c>Tinted</c>
-    /// (<c>--osirion-background-secondary</c>) or <c>Dark</c>, which gives the section the dark theme's tokens through
+    /// (<c>--osirion-background-secondary</c>), <c>Accent</c> (a rounded band in the accent colour) or <c>Dark</c>; the
+    /// dark and accent bands give the section the dark theme's tokens through
     /// <c>data-theme</c> (<c>data-bs-theme</c> under Bootstrap) so its text, cards and buttons turn dark with it. An
     /// explicit <see cref="OsirionComponentBase.Theme"/> and <see cref="BackgroundColor"/> still win.
     /// </summary>
@@ -159,7 +167,7 @@ public partial class OsirionBaseSection
         // The default band adds no class, so a section without a variant keeps its markup.
         if (Variant != SectionVariant.Default)
         {
-            classes.Add(Variant == SectionVariant.Tinted ? "osirion-section-variant-tinted" : "osirion-section-variant-dark");
+            classes.Add($"osirion-section-variant-{Variant.ToString().ToLowerInvariant()}");
         }
 
         // Add custom class if provided
@@ -192,16 +200,7 @@ public partial class OsirionBaseSection
         };
     }
 
-    /// <summary>
-    /// The value of a theme attribute for the dark band: <c>dark</c> for the attribute the configured CSS framework
-    /// reads, and <see langword="null"/> (no attribute) otherwise. An explicit <see cref="OsirionComponentBase.Theme"/>
-    /// is written by the base class instead, so it wins over the band.
-    /// </summary>
-    private string? GetDarkBandTheme(string attributeName)
-    {
-        var isDarkBand = Variant == SectionVariant.Dark && Theme == ThemeMode.System;
-        return isDarkBand && attributeName == ThemeAttributeName ? "dark" : null;
-    }
+    private string? GetDarkBandTheme(string attributeName) => GetBandTheme(Variant, attributeName);
 
     /// <summary>
     /// Gets the CSS class for the header section

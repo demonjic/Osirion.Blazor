@@ -69,6 +69,35 @@ public partial class HeroSection
     public bool FrameImage { get; set; }
 
     /// <summary>
+    /// Whether the side image sits in a rounded frame with a block in the accent colour offset behind it, up and to the
+    /// end (<c>--osirion-image-offset-color</c>, <c>--osirion-image-offset-x</c>, <c>--osirion-image-offset-y</c>). Has
+    /// no effect on a background image, and none with <see cref="FrameImage"/>, which draws its own frame.
+    /// </summary>
+    [Parameter]
+    public bool OffsetImage { get; set; }
+
+    /// <summary>
+    /// Whether the <see cref="Eyebrow"/> is shown as a small pill with a dot before it, instead of a line of small
+    /// text; it adds the class <c>osirion-hero-eyebrow-pill</c>.
+    /// </summary>
+    [Parameter]
+    public bool EyebrowPill { get; set; }
+
+    /// <summary>
+    /// Short benefits shown under the buttons as rounded chips with a check mark, in a list with the class
+    /// <c>osirion-hero-chips</c>. Empty phrases are left out.
+    /// </summary>
+    [Parameter]
+    public IReadOnlyList<string>? Chips { get; set; }
+
+    /// <summary>
+    /// Content shown full width under the copy, in a window frame with a bar and a shadow, such as a screenshot of the
+    /// product (a <c>div</c> with the class <c>osirion-hero-preview</c>). It suits a centred hero.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? Preview { get; set; }
+
+    /// <summary>
     /// Content shown beside the copy instead of the side image, such as a sample record or a short checklist, in a
     /// <c>div</c> with the class <c>osirion-hero-aside</c>: on the right on wide screens and below the copy on narrow
     /// ones. When it is set, the side image (and <see cref="FrameImage"/>) is not shown; a background image still is,
@@ -247,6 +276,9 @@ public partial class HeroSection
 
     private bool HasHighlights => _highlightItems.Count > 0;
 
+    // The chips without the empty ones, built when the parameters are set.
+    private IReadOnlyList<string> _chips = [];
+
     /// <inheritdoc/>
     protected override void OnInitialized()
     {
@@ -259,11 +291,17 @@ public partial class HeroSection
     {
         base.OnParametersSet();
         _highlightItems = ChecklistPhrases.ToItems(Highlights);
+        _chips = Chips?.Where(chip => !string.IsNullOrWhiteSpace(chip)).ToList() ?? [];
     }
 
-    private string GetImageContainerClass() => FrameImage
-        ? "osirion-hero-image-container osirion-hero-image-framed"
-        : "osirion-hero-image-container";
+    private string GetImageContainerClass() => (FrameImage, OffsetImage) switch
+    {
+        (true, _) => "osirion-hero-image-container osirion-hero-image-framed",
+        (false, true) => "osirion-hero-image-container osirion-hero-image-offset",
+        _ => "osirion-hero-image-container",
+    };
+
+    private string GetEyebrowClass() => EyebrowPill ? "osirion-hero-eyebrow osirion-hero-eyebrow-pill" : "osirion-hero-eyebrow";
 
     /// <summary>
     /// Gets the CSS class for the hero section
@@ -278,6 +316,11 @@ public partial class HeroSection
         if (Aside is not null)
         {
             classes.Add("osirion-hero-with-aside");
+        }
+
+        if (Preview is not null)
+        {
+            classes.Add("osirion-hero-with-preview");
         }
 
         if (!string.IsNullOrWhiteSpace(ImageUrl) && (UseBackgroundImage || Aside is null))

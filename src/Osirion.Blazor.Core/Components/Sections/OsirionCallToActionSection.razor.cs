@@ -18,6 +18,22 @@ public partial class OsirionCallToActionSection
     public string? Title { get; set; }
 
     /// <summary>
+    /// The heading's text as markup, such as a phrase in a highlight, written inside the heading element in place of
+    /// <see cref="Title"/>. Keep it phrasing content: the heading element is the component's.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? TitleContent { get; set; }
+
+    /// <summary>
+    /// The band: <see cref="SectionVariant.Default"/> keeps the panel, <see cref="SectionVariant.Tinted"/> and
+    /// <see cref="SectionVariant.Dark"/> change its background, and <see cref="SectionVariant.Accent"/> makes it a
+    /// rounded band in the accent colour with light text, white pill buttons and faint circles. The dark and accent bands
+    /// carry the dark theme for what is inside them.
+    /// </summary>
+    [Parameter]
+    public SectionVariant Variant { get; set; } = SectionVariant.Default;
+
+    /// <summary>
     /// The short text under the heading, as a paragraph; nothing is rendered when it is empty.
     /// </summary>
     [Parameter]
@@ -70,7 +86,7 @@ public partial class OsirionCallToActionSection
 
     private int TitleLevel => Math.Clamp(HeadingLevel, 1, 6);
 
-    private bool HasTitle => !string.IsNullOrWhiteSpace(Title);
+    private bool HasTitle => TitleContent is not null || !string.IsNullOrWhiteSpace(Title);
 
     private bool HasDescription => !string.IsNullOrWhiteSpace(Description);
 
@@ -84,5 +100,10 @@ public partial class OsirionCallToActionSection
 
     private static bool IsButton(string? text, string? url) => !string.IsNullOrWhiteSpace(text) && SafeLink.IsSafe(url);
 
-    private string GetSectionClass() => CombineCssClasses("osirion-call-to-action-section");
+    // The default band adds no class, so a section without a variant keeps its markup.
+    private string GetSectionClass() => CombineCssClasses(Variant == SectionVariant.Default
+        ? "osirion-call-to-action-section"
+        : $"osirion-call-to-action-section osirion-call-to-action-{Variant.ToString().ToLowerInvariant()}");
+
+    private RenderFragment HeadingText => TitleContent ?? (builder => builder.AddContent(0, Title));
 }

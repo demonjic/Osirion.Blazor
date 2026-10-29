@@ -90,6 +90,8 @@ The heading is an `h2`, which fits a section under the page's `h1`. Inside a sec
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Title` | `string?` | `null` | The heading, rendered at `HeadingLevel`; it also names the section for screen readers. With an empty value no heading is rendered and the section has no accessible name. |
+| `TitleContent` | `RenderFragment?` | `null` | The heading's text as markup, such as a phrase in a highlight, written inside the heading element in place of `Title`. Keep it phrasing content: the heading element is the component's. |
+| `Variant` | `SectionVariant` | `SectionVariant.Default` | The band: `SectionVariant.Default` keeps the panel, `SectionVariant.Tinted` and `SectionVariant.Dark` change its background, and `SectionVariant.Accent` makes it a rounded band in the accent colour with light text, white pill buttons and faint circles. The dark and accent bands carry the dark theme for what is inside them. |
 | `Description` | `string?` | `null` | The short text under the heading, as a paragraph; nothing is rendered when it is empty. |
 | `PrimaryButtonText` | `string?` | `null` | The label of the primary button. The button is rendered only with a label and a safe `PrimaryButtonUrl`. |
 | `PrimaryButtonUrl` | `string?` | `null` | Where the primary button goes: a path on the site or an http, https, mailto or tel address. Any other address, such as `javascript:`, leaves the button out. |

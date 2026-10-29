@@ -74,3 +74,44 @@
     .osirion-steps-vertical .osirion-step-body {
         padding-top: 0.5rem;
     }
+
+/* Cards: each step in a card, its number written large and faded in the top corner (01, 02, ...). */
+.osirion-steps-cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--osirion-spacing-4, 1rem);
+}
+
+    .osirion-steps-cards .osirion-step {
+        position: relative;
+        overflow: hidden;
+        padding: var(--osirion-steps-card-padding, var(--osirion-spacing-6, 1.5rem));
+        padding-top: calc(var(--osirion-steps-card-number-size, 4.5rem) * 0.9);
+        border: 1px solid var(--osirion-steps-card-border-color, var(--osirion-border-color, #e5e7eb));
+        border-radius: var(--osirion-steps-card-radius, var(--osirion-radius-xl, 0.75rem));
+        background: var(--osirion-steps-card-background, var(--osirion-background-secondary, #f9fafb));
+    }
+
+    .osirion-steps-cards .osirion-step-marker {
+        position: absolute;
+        top: 0;
+        right: var(--osirion-spacing-2, 0.5rem);
+        width: auto;
+        height: auto;
+        border-radius: 0;
+        background: none;
+        color: var(--osirion-steps-card-number-color, var(--osirion-border-color-hover, #d1d5db));
+        font-size: var(--osirion-steps-card-number-size, 4.5rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+    }
+
+        .osirion-steps-cards .osirion-step-marker::before {
+            content: counter(osirion-step, decimal-leading-zero);
+        }
+
+    .osirion-steps-cards .osirion-step-title {
+        position: relative;
+        font-size: var(--osirion-font-size-lg, 1.125rem);
+        font-weight: var(--osirion-font-weight-bold, 700);
+    }

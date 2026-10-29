@@ -18,14 +18,57 @@
 
 /* Band variants. The dark band carries data-theme="dark" (data-bs-theme under Bootstrap), so the tokens below already
    hold the dark theme's values there, and everything inside the band follows them. */
+/* A site can replace a band's flat colour with a gradient through --osirion-section-tinted-background and
+   --osirion-section-dark-background; without them the bands keep their colours. */
 .osirion-section-variant-tinted {
-    background-color: var(--osirion-background-secondary, #f9fafb);
+    background: var(--osirion-section-tinted-background, var(--osirion-background-secondary, #f9fafb));
 }
 
 .osirion-section-variant-dark {
-    background-color: var(--osirion-background-primary, #111827);
+    background: var(--osirion-section-dark-background, var(--osirion-background-primary, #111827));
     color: var(--osirion-text-primary, #f3f4f6);
 }
+
+/* The accent band: a rounded panel in the accent colour, inset from the page edges, with two faint circles. It carries
+   the dark theme like the dark band, so the text inside is light. */
+.osirion-section-variant-accent {
+    width: calc(100% - 2 * var(--osirion-spacing-4, 1rem));
+    max-width: var(--osirion-band-accent-max-width, var(--osirion-container-xxl, 1320px));
+    margin: var(--osirion-spacing-8, 2rem) auto;
+    border-radius: var(--osirion-band-accent-radius, var(--osirion-radius-2xl, 1.5rem));
+    background: var(--osirion-band-accent-background, var(--osirion-action-primary, #2563eb));
+    box-shadow: var(--osirion-band-accent-shadow, none);
+    color: var(--osirion-band-accent-text, #ffffff);
+}
+
+    .osirion-section-variant-accent::before,
+    .osirion-section-variant-accent::after {
+        content: "";
+        position: absolute;
+        border: 1.5px solid var(--osirion-band-accent-decoration, rgba(255, 255, 255, 0.18));
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .osirion-section-variant-accent::before {
+        width: 34rem;
+        height: 34rem;
+        top: -16rem;
+        left: -12rem;
+    }
+
+    .osirion-section-variant-accent::after {
+        width: 26rem;
+        height: 26rem;
+        right: -10rem;
+        bottom: -14rem;
+    }
+
+    .osirion-section-variant-accent ::deep .osirion-section-title,
+    .osirion-section-variant-accent ::deep .osirion-section-eyebrow,
+    .osirion-section-variant-accent ::deep .osirion-section-description {
+        color: inherit;
+    }
 
 /* Section with background image */
 .osirion-section-with-background {
@@ -61,7 +104,7 @@
 }
 
 .osirion-section-padding-medium {
-    padding: var(--osirion-spacing-12, 3rem) 0;
+    padding: var(--osirion-section-padding-medium, var(--osirion-spacing-12, 3rem)) 0;
 }
 
 .osirion-section-padding-large {
@@ -70,7 +113,7 @@
 
 /* Header styles */
 .osirion-section-header {
-    margin-bottom: var(--osirion-spacing-8, 2rem);
+    margin-bottom: var(--osirion-section-header-gap, var(--osirion-spacing-8, 2rem));
 }
 
 .osirion-section-header-left {
@@ -89,15 +132,34 @@
     text-align: justify;
 }
 
+/* Icon: an accent tile above the eyebrow */
+.osirion-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--osirion-card-icon-size, 3rem);
+    height: var(--osirion-card-icon-size, 3rem);
+    margin-bottom: var(--osirion-spacing-4, 1rem);
+    border-radius: var(--osirion-card-icon-radius, var(--osirion-radius-md, 0.375rem));
+    background: var(--osirion-card-icon-background, var(--osirion-background-tertiary, #f3f4f6));
+    box-shadow: var(--osirion-card-icon-shadow, none);
+    color: var(--osirion-card-icon-color, var(--osirion-link-color, #2563eb));
+}
+
+    .osirion-section-icon ::deep svg {
+        width: 50%;
+        height: 50%;
+    }
+
 /* Eyebrow: the short label above the title */
 .osirion-section-eyebrow {
     margin: 0 0 var(--osirion-spacing-2, 0.5rem);
-    font-size: var(--osirion-font-size-sm, 0.875rem);
-    font-weight: var(--osirion-font-weight-semibold, 600);
+    font-size: var(--osirion-eyebrow-font-size, var(--osirion-font-size-sm, 0.875rem));
+    font-weight: var(--osirion-eyebrow-font-weight, var(--osirion-font-weight-semibold, 600));
     line-height: var(--osirion-line-height-normal, 1.5);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--osirion-link-color, #2563eb);
+    letter-spacing: var(--osirion-eyebrow-letter-spacing, 0.08em);
+    text-transform: var(--osirion-eyebrow-text-transform, uppercase);
+    color: var(--osirion-eyebrow-color, var(--osirion-link-color, #2563eb));
 }
 
 /* Over a background image the text is white, and so is the eyebrow. */
@@ -106,14 +168,44 @@
 }
 
 /* Title styles */
+/* The heading tokens let a site set its headline size, weight and tracking without overriding these rules. */
 .osirion-section-title {
-    font-size: clamp(1.875rem, 4vw, 2.5rem);
-    font-weight: var(--osirion-font-weight-bold, 700);
-    line-height: var(--osirion-line-height-tight, 1.25);
+    font-size: var(--osirion-section-title-font-size, clamp(1.875rem, 4vw, 2.5rem));
+    font-weight: var(--osirion-heading-font-weight, var(--osirion-font-weight-bold, 700));
+    line-height: var(--osirion-section-title-line-height, var(--osirion-line-height-tight, 1.25));
     margin: 0 0 var(--osirion-spacing-4, 1rem);
-    color: inherit;
-    letter-spacing: -0.025em;
+    color: var(--osirion-heading-color, inherit);
+    letter-spacing: var(--osirion-heading-letter-spacing, -0.025em);
     position: relative;
+}
+
+/* A heading given as TitleContent or DescriptionContent is rendered by the parent, so the same look reaches it through
+   ::deep. */
+.osirion-section-header ::deep .osirion-section-title {
+    font-size: var(--osirion-section-title-font-size, clamp(1.875rem, 4vw, 2.5rem));
+    font-weight: var(--osirion-heading-font-weight, var(--osirion-font-weight-bold, 700));
+    line-height: var(--osirion-section-title-line-height, var(--osirion-line-height-tight, 1.25));
+    margin: 0 0 var(--osirion-spacing-4, 1rem);
+    color: var(--osirion-heading-color, inherit);
+    letter-spacing: var(--osirion-heading-letter-spacing, -0.025em);
+}
+
+.osirion-section-header ::deep .osirion-section-description {
+    max-width: var(--osirion-section-description-max-width, none);
+    font-size: var(--osirion-section-description-font-size, clamp(1rem, 2vw, 1.125rem));
+    line-height: var(--osirion-line-height-relaxed, 1.65);
+    margin: 0 0 var(--osirion-spacing-6, 1.5rem);
+    color: var(--osirion-section-description-color, inherit);
+    opacity: var(--osirion-section-description-opacity, 0.85);
+}
+
+.osirion-section-header-center ::deep .osirion-section-description {
+    margin-inline: auto;
+}
+
+/* The short rule under a title; --osirion-section-title-rule-display: none removes it. */
+.osirion-section-title::after {
+    display: var(--osirion-section-title-rule-display, block) !important;
 }
 
 /* Title underline for centered alignment */
@@ -156,12 +248,18 @@
 
 /* Description styles */
 .osirion-section-description {
-    font-size: clamp(1rem, 2vw, 1.125rem);
+    max-width: var(--osirion-section-description-max-width, none);
+    font-size: var(--osirion-section-description-font-size, clamp(1rem, 2vw, 1.125rem));
     line-height: var(--osirion-line-height-relaxed, 1.65);
     margin: 0 0 var(--osirion-spacing-6, 1.5rem);
-    color: inherit;
-    opacity: 0.85;
+    color: var(--osirion-section-description-color, inherit);
+    opacity: var(--osirion-section-description-opacity, 0.85);
     font-weight: var(--osirion-font-weight-normal, 400);
+}
+
+/* A centred heading keeps a narrowed description centred under it. */
+.osirion-section-header-center .osirion-section-description {
+    margin-inline: auto;
 }
 
 /* Content area */

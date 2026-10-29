@@ -8,7 +8,7 @@
 
 .osirion-feature-card {
     background-color: var(--osirion-card-background, var(--osirion-background-primary, #ffffff));
-    border-radius: var(--osirion-radius-lg, 0.5rem);
+    border-radius: var(--osirion-card-border-radius, var(--osirion-radius-lg, 0.5rem));
     overflow: hidden;
     transition: transform var(--osirion-transition-duration-200, 0.2s) ease, box-shadow var(--osirion-transition-duration-200, 0.2s) ease, border-color var(--osirion-transition-duration-200, 0.2s) ease;
     display: grid;
@@ -56,17 +56,18 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 3rem;
-    height: 3rem;
+    width: var(--osirion-card-icon-size, 3rem);
+    height: var(--osirion-card-icon-size, 3rem);
     margin-bottom: var(--osirion-spacing-3, 0.75rem);
-    border-radius: var(--osirion-radius-md, 0.375rem);
-    background-color: var(--osirion-background-tertiary, #f3f4f6);
-    color: var(--osirion-link-color, #2563eb);
+    border-radius: var(--osirion-card-icon-radius, var(--osirion-radius-md, 0.375rem));
+    background: var(--osirion-card-icon-background, var(--osirion-background-tertiary, #f3f4f6));
+    box-shadow: var(--osirion-card-icon-shadow, none);
+    color: var(--osirion-card-icon-color, var(--osirion-link-color, #2563eb));
 }
 
     .osirion-feature-card-icon ::deep svg {
-        width: 1.5rem;
-        height: 1.5rem;
+        width: 50%;
+        height: 50%;
     }
 
 .osirion-feature-card-items {
@@ -259,7 +260,7 @@
 /* ================================================ */
 
 .osirion-feature-card-border-always {
-    border: var(--osirion-card-border-width, 2px) solid var(--osirion-border-color, #e5e7eb);
+    border: var(--osirion-card-border-width, 2px) solid var(--osirion-card-border-color, var(--osirion-border-color, #e5e7eb));
 }
 
 .osirion-feature-card-border-hover {
@@ -333,7 +334,7 @@
 /* ================================================ */
 
 .osirion-feature-card-content {
-    padding: var(--osirion-spacing-4, 1rem);
+    padding: var(--osirion-feature-card-padding, var(--osirion-spacing-4, 1rem));
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -390,6 +391,40 @@
 .osirion-feature-card-xxl .osirion-feature-card-content {
     min-height: 1200px;
     height: 1200px;
+}
+
+/* A card without an image has nothing to fill a fixed size with, so its content is as tall as its text: a fixed height
+   left a tall empty area above centred text. The selector outranks the size rules above. */
+.osirion-feature-card.osirion-feature-card-with-icon .osirion-feature-card-content,
+.osirion-feature-card.osirion-feature-card-without-image .osirion-feature-card-content {
+    min-height: 0;
+    height: auto;
+}
+
+/* A stretched read more link is placed at the foot of the card, out of the flow: the content keeps a line free for it,
+   so the last item is never covered, and the link takes the card's padding. */
+.osirion-feature-card-content:has(> .osirion-read-more-stretched)::after {
+    content: "";
+    display: block;
+    flex: none;
+    height: 1.75rem;
+}
+
+.osirion-feature-card-content ::deep .osirion-read-more-stretched {
+    padding: var(--osirion-feature-card-padding, var(--osirion-spacing-4, 1rem));
+}
+
+/* The badge: a short pill label above the title. */
+.osirion-feature-card-badge {
+    align-self: flex-start;
+    display: inline-flex;
+    padding: var(--osirion-spacing-1, 0.25rem) var(--osirion-spacing-3, 0.75rem);
+    border-radius: var(--osirion-radius-full, 9999px);
+    background-color: var(--osirion-card-badge-background, var(--osirion-background-tertiary, #f3f4f6));
+    color: var(--osirion-card-badge-color, var(--osirion-text-primary, #111827));
+    font-size: var(--osirion-font-size-xs, 0.75rem);
+    font-weight: var(--osirion-font-weight-bold, 700);
+    letter-spacing: 0.04em;
 }
 
 /* ================================================ */
@@ -492,7 +527,7 @@
 }
 
 .osirion-feature-card-font-md .osirion-feature-card-description {
-    font-size: clamp(1rem, 2.25vw, 1.25rem);
+    font-size: var(--osirion-card-description-font-size, clamp(1rem, 2.25vw, 1.25rem));
 }
 
 .osirion-feature-card-font-lg .osirion-feature-card-description {
@@ -521,7 +556,7 @@
 }
 
 .osirion-feature-card-font-md .osirion-feature-card-title {
-    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    font-size: var(--osirion-card-title-font-size, clamp(1.5rem, 3.5vw, 2.5rem));
 }
 
 .osirion-feature-card-font-lg .osirion-feature-card-title {
@@ -541,6 +576,7 @@
 /* ================================================ */
 
 .osirion-feature-card-title {
+    color: var(--osirion-heading-color, inherit);
     font-weight: var(--osirion-font-weight-bold, 700);
     margin: 0 0 var(--osirion-spacing-3, 0.75rem) 0;
     line-height: 1.3;

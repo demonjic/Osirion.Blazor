@@ -44,6 +44,22 @@ Notes
   and `ImageUrl` are both set, the aside wins: the side image and `FrameImage` are not shown. A background image
   (`UseBackgroundImage`) still shows and keeps one column, so the aside sits below the copy. Unset, the markup is
   unchanged.
+- From 4.5, for a marketing look, each unchanged when unset:
+  - `EyebrowPill`: the eyebrow as a small pill with a dot before it (`osirion-hero-eyebrow-pill`, the dot
+    `osirion-hero-eyebrow-dot` hidden from assistive technology); suits `Alignment="Alignment.Center"`.
+  - `Chips`: short benefits under the buttons, as rounded chips with a check mark (`ul.osirion-hero-chips`), empty
+    phrases left out.
+  - `Preview`: a `RenderFragment` shown full width under the copy in a window frame with a bar and a shadow
+    (`osirion-hero-preview`, `osirion-hero-with-preview` on the section), such as a product screenshot.
+  - `OffsetImage`: the side image in a rounded frame with an accent block offset behind it, up and to the end
+    (`osirion-hero-image-offset`); `FrameImage` wins when both are set.
+  - Tokens: `--osirion-hero-background-image` (a gradient over the background colour), `--osirion-hero-title-max`,
+    `--osirion-hero-title-line-height`, `--osirion-heading-font-weight`, `--osirion-heading-letter-spacing`,
+    `--osirion-heading-color`, `--osirion-hero-pill-background`, `-border-color`, `-color` and `-dot-color`,
+    `--osirion-chip-background`, `-border-color`, `-color` and `-check-color`, `--osirion-hero-preview-max-width`,
+    `-radius` and `-shadow`, and `--osirion-image-offset-color`, `-x`, `-y`, `-radius` and `-shadow`.
+  - A title, subtitle or summary given as `TitleContent`, `SubtitleContent` or `SummaryContent` with the classes
+    `osirion-hero-title`, `osirion-hero-subtitle` and `osirion-hero-summary` takes the same look as the built-in ones.
 - The buttons take the framework's large primary and secondary classes (`ButtonClasses.Primary` and
   `ButtonClasses.Secondary`, the same as `OsirionCallToActionSection`). Both carry `osirion-hero-button`, plus
   `osirion-hero-button-primary` or `osirion-hero-button-secondary`. Up to 4.2.0 the secondary button had the outlined

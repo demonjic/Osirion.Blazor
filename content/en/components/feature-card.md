@@ -115,6 +115,7 @@ column, and its height follows its content, which suits a row of features in an
 | `Title` | `string?` | `null` | The card title, rendered as a paragraph with the class `osirion-feature-card-title`. |
 | `Description` | `string?` | `null` | The text under the title. |
 | `ShowDescription` | `bool` | `true` | Whether `Description` is shown. |
+| `Badge` | `string?` | `null` | A short label shown as a pill above the title, such as the role a card speaks to (`CFO`), in a `span` with the class `osirion-feature-card-badge`. |
 | `ChildContent` | `RenderFragment?` | `null` | Extra content between the description and the links. |
 | `Icon` | `RenderFragment?` | `null` | A small decorative icon above the title, such as an `svg`, in a `div` with the class `osirion-feature-card-icon` and `aria-hidden="true"`, so put no meaning in it that the title does not carry. Without an `ImageUrl` the card has no image column: it has a single column and its height follows its content. |
 | `Items` | `IReadOnlyList<string>?` | `null` | Short phrases under the description, each behind a check mark, as an `OsirionChecklist` inside a `div` with the class `osirion-feature-card-items`. Empty phrases are left out. |

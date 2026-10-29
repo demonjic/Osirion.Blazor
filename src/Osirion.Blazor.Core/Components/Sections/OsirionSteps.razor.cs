@@ -22,9 +22,21 @@ public partial class OsirionSteps
     [Parameter]
     public bool Vertical { get; set; }
 
+    /// <summary>
+    /// How the steps are shown: a numbered list (the default) or <see cref="StepsAppearance.Cards"/>, cards with a large
+    /// faded number in the corner. Cards sit side by side whatever <see cref="Vertical"/> says.
+    /// </summary>
+    [Parameter]
+    public StepsAppearance Appearance { get; set; } = StepsAppearance.List;
+
     private string GetStepsClass()
     {
-        var classes = Vertical ? "osirion-steps osirion-steps-vertical" : "osirion-steps";
+        var classes = (Appearance, Vertical) switch
+        {
+            (StepsAppearance.Cards, _) => "osirion-steps osirion-steps-cards",
+            (_, true) => "osirion-steps osirion-steps-vertical",
+            _ => "osirion-steps",
+        };
         return string.IsNullOrWhiteSpace(Class) ? classes : $"{classes} {Class}";
     }
 }

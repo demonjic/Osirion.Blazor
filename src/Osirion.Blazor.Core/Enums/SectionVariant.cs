@@ -12,5 +12,11 @@ public enum SectionVariant
     Tinted,
 
     /// <summary>A dark band: the section takes the dark theme's tokens, whatever the page's theme.</summary>
-    Dark
+    Dark,
+
+    /// <summary>
+    /// A rounded band in the accent colour (<c>--osirion-band-accent-background</c>) with light text and subtle circle
+    /// decorations, inset from the page edges; like <see cref="Dark"/>, the section takes the dark theme's tokens.
+    /// </summary>
+    Accent
 }

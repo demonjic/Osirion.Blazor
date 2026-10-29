@@ -21,6 +21,9 @@ The `OsirionBaseSection` component is a flexible, framework-agnostic base sectio
 - `Description`: Section description text (optional)
 - `DescriptionContent`: Custom description content (overrides Description when provided)
 - `Eyebrow`: a short plain-text label above the title (`osirion-section-eyebrow`), shown only with a title (from 4.3)
+- `Icon`: a decorative icon in a tile above the eyebrow (`osirion-section-icon`, hidden from assistive technology),
+  shown only with a title; the tile takes the card icon tokens `--osirion-card-icon-size`, `-radius`, `-background`,
+  `-color` and `-shadow` (from 4.5)
 
 ### Layout Parameters
 - `ContainerClass`: Custom container CSS class (defaults to framework-specific container)
@@ -40,7 +43,22 @@ The `OsirionBaseSection` component is a flexible, framework-agnostic base sectio
 - `Variant`: the band, `SectionVariant.Default`, `Tinted` (`--osirion-background-secondary`) or `Dark`, which writes
   `data-theme="dark"` (`data-bs-theme` under Bootstrap) on the section so everything inside takes the dark theme's
   tokens; an explicit `Theme` and `BackgroundColor` still win (from 4.3). With neither `Eyebrow` nor `Variant` the
-  markup is unchanged.
+  markup is unchanged. From 4.5 `Accent` is a rounded band in the accent colour, inset from the page edges, with two
+  faint circles and the dark theme attribute (`osirion-section-variant-accent`, the `--osirion-band-accent-*` tokens).
+
+### Theme tokens (from 4.5)
+Each falls back to the value the section used before, so a site that sets none looks the same.
+- Bands: `--osirion-section-tinted-background`, `--osirion-section-dark-background` (a gradient is allowed)
+- Spacing: `--osirion-section-padding-medium`, `--osirion-section-header-gap`
+- Eyebrow: `--osirion-eyebrow-color`, `--osirion-eyebrow-font-size`, `--osirion-eyebrow-font-weight`,
+  `--osirion-eyebrow-text-transform`, `--osirion-eyebrow-letter-spacing`
+- Heading: `--osirion-section-title-font-size`, `--osirion-section-title-line-height`, `--osirion-heading-font-weight`,
+  `--osirion-heading-letter-spacing`, `--osirion-heading-color`; `--osirion-section-title-rule-display: none` removes
+  the short rule under a title
+- Description: `--osirion-section-description-font-size`, `--osirion-section-description-color`,
+  `--osirion-section-description-opacity`, `--osirion-section-description-max-width`
+
+A title or description given as `TitleContent` or `DescriptionContent` takes the same look.
 
 ## Usage Examples
 

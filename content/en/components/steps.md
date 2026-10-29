@@ -93,6 +93,7 @@ For a longer process, or a narrow column, stack them:
 | --- | --- | --- | --- |
 | `Items` | `IReadOnlyList<StepItem>` | `[]` | The steps, in order. Required; with no steps nothing is rendered. |
 | `Vertical` | `bool` | `false` | Whether the steps are always stacked, with a line joining their numbers; otherwise they sit side by side on wide screens. |
+| `Appearance` | `StepsAppearance` | `StepsAppearance.List` | How the steps are shown: a numbered list (the default) or `StepsAppearance.Cards`, cards with a large faded number in the corner. Cards sit side by side whatever `Vertical` says. |
 | `Theme` | `ThemeMode` | `ThemeMode.System` | The component's color mode. `Light` or `Dark` writes it to `data-theme` (`data-bs-theme` under Bootstrap) on the root element; `System` writes nothing. |
 | `Class` | `string?` | `null` | Extra CSS classes for the component's root element. |
 | `Style` | `string?` | `null` | An inline style for the component's root element. |

@@ -32,6 +32,13 @@ public partial class OsirionFeatureCard : OsirionComponentBase
     public bool ShowDescription { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a short label shown as a pill above the title, such as the role a card speaks to (<c>CFO</c>), in a
+    /// <c>span</c> with the class <c>osirion-feature-card-badge</c>.
+    /// </summary>
+    [Parameter]
+    public string? Badge { get; set; }
+
+    /// <summary>
     /// Extra content between the description and the links.
     /// </summary>
     [Parameter]

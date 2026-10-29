@@ -16,6 +16,11 @@
         @if (!string.IsNullOrWhiteSpace(Title) || TitleContent is not null)
         {
             <div class="@GetHeaderClass()">
+                @if (Icon is not null)
+                {
+                    <span class="osirion-section-icon" aria-hidden="true">@Icon</span>
+                }
+
                 @if (!string.IsNullOrWhiteSpace(Eyebrow))
                 {
                     <p class="osirion-section-eyebrow">@Eyebrow</p>

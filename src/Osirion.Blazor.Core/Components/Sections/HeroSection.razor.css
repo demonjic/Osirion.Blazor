@@ -10,6 +10,8 @@
     background-position: center center;
     background-repeat: no-repeat;
     background-color: var(--osirion-background-primary, #f3f4f6);
+    /* A site can lay a gradient over the colour; an inline background image still wins. */
+    background-image: var(--osirion-hero-background-image, none);
     color: var(--osirion-text-primary, #374151);
     overflow: hidden;
     /* Typography scales (defaults) */
@@ -145,12 +147,27 @@
 }
 /* Typography - Title */
 .osirion-hero-title {
-    font-weight: var(--osirion-font-weight-bold, 700);
-    line-height: var(--osirion-line-height-tight, 1.25);
+    font-weight: var(--osirion-heading-font-weight, var(--osirion-font-weight-bold, 700));
+    line-height: var(--osirion-hero-title-line-height, var(--osirion-line-height-tight, 1.25));
     margin: 0 0 var(--osirion-spacing-4, 1rem);
-    color: inherit;
-    letter-spacing: -0.025em;
+    color: var(--osirion-heading-color, inherit);
+    letter-spacing: var(--osirion-heading-letter-spacing, -0.025em);
     font-size: clamp(var(--hero-title-min), var(--hero-title-pref), var(--hero-title-max));
+}
+
+/* Titles given as TitleContent are rendered by the parent, so the same look reaches them through ::deep. */
+.osirion-hero-content ::deep .osirion-hero-title {
+    font-weight: var(--osirion-heading-font-weight, var(--osirion-font-weight-bold, 700));
+    line-height: var(--osirion-hero-title-line-height, var(--osirion-line-height-tight, 1.25));
+    margin: 0 0 var(--osirion-spacing-4, 1rem);
+    color: var(--osirion-heading-color, inherit);
+    letter-spacing: var(--osirion-heading-letter-spacing, -0.025em);
+}
+
+/* --osirion-hero-title-max raises the largest size of the title, whatever the variant. */
+.osirion-hero-content ::deep .osirion-hero-title,
+.osirion-hero-section .osirion-hero-title {
+    font-size: clamp(var(--hero-title-min), var(--hero-title-pref), var(--osirion-hero-title-max, var(--hero-title-max)));
 }
 /* Larger title when no image is present */
 .osirion-hero-section:not(.osirion-hero-with-side-image):not(.osirion-hero-with-background) {
@@ -273,6 +290,29 @@
     color: var(--osirion-link-color, #2563eb);
 }
 
+/* The pill eyebrow: a small rounded label with a dot, for a centred hero. */
+.osirion-hero-eyebrow.osirion-hero-eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--osirion-spacing-2, 0.5rem);
+    margin-bottom: var(--osirion-spacing-6, 1.5rem);
+    padding: var(--osirion-spacing-2, 0.5rem) var(--osirion-spacing-4, 1rem);
+    border: 1px solid var(--osirion-hero-pill-border-color, var(--osirion-border-color, #e5e7eb));
+    border-radius: var(--osirion-radius-full, 9999px);
+    background-color: var(--osirion-hero-pill-background, var(--osirion-background-primary, #ffffff));
+    color: var(--osirion-hero-pill-color, var(--osirion-text-primary, #111827));
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.osirion-hero-eyebrow-dot {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background-color: var(--osirion-hero-pill-dot-color, var(--osirion-action-primary, #2563eb));
+}
+
 /* Over the overlay the text is white, and so is the eyebrow. */
 .osirion-hero-with-overlay .osirion-hero-eyebrow {
     color: inherit;
@@ -286,6 +326,76 @@
         display: inline-block;
         vertical-align: top;
     }
+/* Chips: short benefits with a check mark, under the buttons. */
+.osirion-hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--osirion-spacing-2, 0.5rem);
+    margin: 0 0 var(--osirion-spacing-6, 1.5rem);
+    padding: 0;
+    list-style: none;
+}
+
+.osirion-hero-align-center .osirion-hero-chips {
+    justify-content: center;
+}
+
+.osirion-hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--osirion-spacing-2, 0.5rem);
+    padding: var(--osirion-spacing-1-5, 0.375rem) var(--osirion-spacing-3, 0.75rem);
+    border: 1px solid var(--osirion-chip-border-color, var(--osirion-border-color, #e5e7eb));
+    border-radius: var(--osirion-radius-full, 9999px);
+    background-color: var(--osirion-chip-background, var(--osirion-background-primary, #ffffff));
+    color: var(--osirion-chip-color, var(--osirion-text-primary, #111827));
+    font-size: var(--osirion-font-size-sm, 0.875rem);
+    font-weight: var(--osirion-font-weight-semibold, 600);
+}
+
+    /* The check mark is a mask in the accent colour, so it needs no icon font and no markup. */
+    .osirion-hero-chip::before {
+        content: "";
+        flex: none;
+        width: 0.9em;
+        height: 0.9em;
+        background-color: var(--osirion-chip-check-color, var(--osirion-action-primary, #2563eb));
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l4.6 4.6L19.5 6.7'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l4.6 4.6L19.5 6.7'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+/* Preview: a product window under the copy, as wide as the container allows. */
+.osirion-hero-preview {
+    position: relative;
+    max-width: var(--osirion-hero-preview-max-width, 72rem);
+    margin: var(--osirion-spacing-10, 2.5rem) auto 0;
+    overflow: hidden;
+    border: 1px solid var(--osirion-border-color, #e5e7eb);
+    border-radius: var(--osirion-hero-preview-radius, var(--osirion-radius-xl, 0.75rem));
+    background-color: var(--osirion-background-primary, #ffffff);
+    box-shadow: var(--osirion-hero-preview-shadow, 0 25px 50px -12px rgba(0, 0, 0, 0.25));
+}
+
+    .osirion-hero-preview ::deep img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+/* Offset image: the accent block behind the image is a solid shadow, so the image keeps its rounded frame. */
+.osirion-hero-image-container.osirion-hero-image-offset {
+    margin: var(--osirion-image-offset-y, 2rem) var(--osirion-image-offset-x, 2rem) 0 0;
+    overflow: visible;
+    border-radius: var(--osirion-image-offset-radius, var(--osirion-radius-2xl, 1rem));
+    box-shadow: var(--osirion-image-offset-x, 2rem) calc(-1 * var(--osirion-image-offset-y, 2rem)) 0 0 var(--osirion-image-offset-color, var(--osirion-action-primary, #2563eb)), var(--osirion-image-offset-shadow, 0 20px 25px -5px rgba(0, 0, 0, 0.1));
+}
+
+    .osirion-hero-image-container.osirion-hero-image-offset .osirion-hero-featured-image,
+    .osirion-hero-image-container.osirion-hero-image-offset:hover .osirion-hero-featured-image {
+        border-radius: inherit;
+        transform: none;
+    }
+
 /* Additional content */
 .osirion-hero-additional {
     margin-top: var(--osirion-spacing-6, 1.5rem);
@@ -300,6 +410,14 @@
     letter-spacing: -0.005em;
     font-size: clamp(var(--hero-subtitle-min), var(--hero-subtitle-pref), var(--hero-subtitle-max));
 }
+.osirion-hero-content ::deep .osirion-hero-subtitle {
+    font-weight: var(--osirion-font-weight-medium, 500);
+    line-height: var(--osirion-line-height-relaxed, 1.625);
+    margin: 0 0 var(--osirion-spacing-4, 1rem);
+    opacity: 0.85;
+    font-size: clamp(var(--hero-subtitle-min), var(--hero-subtitle-pref), var(--hero-subtitle-max));
+}
+
 /* Larger subtitle when no image is present */
 .osirion-hero-section:not(.osirion-hero-with-side-image):not(.osirion-hero-with-background) {
     --hero-subtitle-min: 1.125rem;
@@ -339,6 +457,13 @@
     font-weight: var(--osirion-font-weight-normal, 400);
     font-size: clamp(var(--hero-summary-min), var(--hero-summary-pref), var(--hero-summary-max));
 }
+.osirion-hero-content ::deep .osirion-hero-summary {
+    line-height: var(--osirion-line-height-relaxed, 1.65);
+    opacity: 0.75;
+    margin: 0 0 var(--osirion-spacing-6, 1.5rem);
+    font-size: clamp(var(--hero-summary-min), var(--hero-summary-pref), var(--hero-summary-max));
+}
+
 /* Larger summary when no image is present */
 .osirion-hero-section:not(.osirion-hero-with-side-image):not(.osirion-hero-with-background) {
     --hero-summary-min: 1rem;
