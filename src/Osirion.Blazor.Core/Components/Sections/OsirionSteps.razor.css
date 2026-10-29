@@ -85,7 +85,8 @@
         position: relative;
         overflow: hidden;
         padding: var(--osirion-steps-card-padding, var(--osirion-spacing-6, 1.5rem));
-        padding-top: calc(var(--osirion-steps-card-number-size, 4.5rem) * 0.9);
+        padding-top: calc(var(--osirion-steps-card-number-size, 4.5rem) * 1.05);
+        text-align: start;
         border: 1px solid var(--osirion-steps-card-border-color, var(--osirion-border-color, #e5e7eb));
         border-radius: var(--osirion-steps-card-radius, var(--osirion-radius-xl, 0.75rem));
         background: var(--osirion-steps-card-background, var(--osirion-background-secondary, #f9fafb));
