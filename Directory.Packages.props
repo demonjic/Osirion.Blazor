@@ -4,7 +4,7 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <CentralPackageFloatingVersionsEnabled>false</CentralPackageFloatingVersionsEnabled>
     <Net9MicrosoftVersion>9.0.21</Net9MicrosoftVersion>
-    <Net10MicrosoftVersion>10.0.14</Net10MicrosoftVersion>
+    <Net10MicrosoftVersion>10.0.16</Net10MicrosoftVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Common packages">
@@ -55,6 +55,10 @@
     <PackageVersion Include="Microsoft.Extensions.Http" Version="$(Net9MicrosoftVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(Net9MicrosoftVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(Net9MicrosoftVersion)" />
+    <!-- Transitive through Scrutor's Microsoft.Extensions.DependencyModel 10.0.0, which asks for System.Text.Json
+         10.0.0. Pinned to the .NET 10 servicing version past GHSA-jhxf-6qff-p2jg and GHSA-mr7c-36pq-2g89 (fixed in
+         10.0.16), which NU1903 turns into a restore error. The net10.0 build already gets it from the framework. -->
+    <PackageVersion Include="System.Text.Json" Version="$(Net10MicrosoftVersion)" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'" Label=".NET 10 Microsoft packages">
