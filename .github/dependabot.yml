@@ -20,11 +20,16 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "Microsoft.Extensions.*"
         update-types: ["version-update:semver-major"]
+      # System.Text.Json is pinned on Net10MicrosoftVersion for the net9.0 target (Directory.Packages.props), so a bump
+      # of it rewrites that property: it follows the Microsoft packages and never moves to a new major version alone.
+      - dependency-name: "System.Text.Json"
+        update-types: ["version-update:semver-major"]
     # Group updates to reduce PR spam
     groups:
       microsoft-dependencies:
         patterns:
           - "Microsoft.*"
+          - "System.Text.Json"
       test-dependencies:
         patterns:
           - "xunit*"
